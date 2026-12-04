@@ -1,19 +1,29 @@
-# Count labeled objects per class in a COCO file
-# (CVAT export "COCO 1.0" -> instances_default.json).
+# Count our labeled boxes for each class.
+# Input: the CVAT export (COCO 1.0) file instances_default.json
 import json
 import sys
-from collections import Counter
 
-path = sys.argv[1] if len(sys.argv) > 1 else "labels/instances_default.json"
+path = "labels/instances_default.json"
+if len(sys.argv) > 1:
+    path = sys.argv[1]
 data = json.load(open(path))
 
-names = {c["id"]: c["name"] for c in data["categories"]}
-count = Counter(names[a["category_id"]] for a in data["annotations"])
-used = {a["image_id"] for a in data["annotations"]}
+# class id -> class name
+names = {}
+for c in data["categories"]:
+    names[c["id"]] = c["name"]
 
-print(f"Images: {len(data['images'])}  (with at least one box: {len(used)})")
-print(f"Boxes:  {len(data['annotations'])}")
-print(f"Boxes per image: {len(data['annotations']) / len(data['images']):.1f}\n")
+# count boxes per class
+count = {}
 for name in names.values():
-    note = "" if count[name] >= 30 else "   <-- fewer than 30"
-    print(f"  {name:12s} {count[name]:4d}{note}")
+    count[name] = 0
+for a in data["annotations"]:
+    count[names[a["category_id"]]] += 1
+
+print("Images:", len(data["images"]))
+print("Boxes: ", len(data["annotations"]))
+for name in count:
+    if count[name] < 30:
+        print(f"  {name:12s} {count[name]:4d}   <-- less than 30")
+    else:
+        print(f"  {name:12s} {count[name]:4d}")
