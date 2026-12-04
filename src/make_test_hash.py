@@ -1,20 +1,23 @@
-# Freeze the test set: save the sorted file list and its SHA-256 hash.
-# Run with --check later to prove the test set did not change.
+# Freeze the test set: save the sorted file names and their SHA-256.
+# Use --check later to show the test set did not change.
+import glob
 import hashlib
-import pathlib
+import os
 import sys
 
-folder = "data/test"
-files = sorted(p.name for p in pathlib.Path(folder).glob("*.jpg"))
-listing = "\n".join(files)
-digest = hashlib.sha256(listing.encode()).hexdigest()
+files = sorted(os.path.basename(f) for f in glob.glob("data/test/*.jpg"))
+text = "\n".join(files)
+digest = hashlib.sha256(text.encode()).hexdigest()
 
 if "--check" in sys.argv:
-    saved = pathlib.Path("test_set_sha256.txt").read_text().strip()
+    saved = open("test_set_sha256.txt").read().strip()
     print("Images:", len(files))
-    print("OK, test set unchanged" if digest == saved else "CHANGED!")
+    if digest == saved:
+        print("OK, test set unchanged")
+    else:
+        print("CHANGED!")
 else:
-    pathlib.Path("test_set_files.txt").write_text(listing)
-    pathlib.Path("test_set_sha256.txt").write_text(digest + "\n")
+    open("test_set_files.txt", "w").write(text)
+    open("test_set_sha256.txt", "w").write(digest + "\n")
     print(len(files), "images")
     print("SHA-256:", digest)
