@@ -1,0 +1,3 @@
+# Google Colab already has torch, torchvision, transformers,
+# pillow, requests and matplotlib. We only add pycocotools.
+pycocotools
