@@ -1,0 +1,5 @@
+TACO/
+data/taco_images/
+data/test/
+results/*.json
+__pycache__/
