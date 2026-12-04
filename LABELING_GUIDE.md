@@ -27,9 +27,8 @@ Use exactly these 4 label names in CVAT:
 
 ## Steps
 
-1. Create a task in CVAT with the 4 labels above (Rectangle shape).
-2. Each member labels her part: Hadeel 001-034, Shahad 035-068, Maryam 069-102.
-3. Write down how many minutes you spent.
-4. Review: Hadeel checks Shahad, Shahad checks Maryam, Maryam checks Hadeel. Fix mistakes together.
-5. Export: Actions > Export task dataset > COCO 1.0. Put `instances_default.json` in the `labels/` folder.
-6. Run `python src/count_labels.py` to get the count per class.
+1. Draft boxes for all 102 photos are in `labels/instances_default.json` (COCO 1.0).
+2. In CVAT: create a task with the 4 labels above (Rectangle), add the photos, then Actions > Upload annotations > COCO 1.0 > choose `instances_default.json`.
+3. Each member checks her part: Hadeel 001-034, Shahad 035-068, Maryam 069-102. Fix any box that is wrong, add missing objects, delete extra boxes.
+4. Export: Actions > Export task dataset > COCO 1.0. Replace `labels/instances_default.json` with the new file.
+5. Run `python src/count_labels.py` to get the count per class.

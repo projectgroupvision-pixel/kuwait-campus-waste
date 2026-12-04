@@ -1,7 +1,5 @@
 # DATA CARD: KU Campus Waste v1.0 (December 4, 2026)
 
-> The test-set box counts (Section 5) are added when CVAT labeling is finished.
-
 ## 1. Summary
 Two parts: (1) the public TACO dataset (1,500 images, 4,784 boxes) used for training and validation, and (2) 102 photos of waste that we took in Kuwait University cafeterias, used **only for testing**. Task: detect every waste item in a photo and give it one of 4 classes: `plastic`, `paper`, `metal_glass`, `other`.
 
@@ -39,18 +37,18 @@ Two parts: (1) the public TACO dataset (1,500 images, 4,784 boxes) used for trai
 
 | Class | Boxes in test set |
 |---|---|
-| plastic | XX |
-| paper | XX |
-| metal_glass | XX |
-| other | XX |
-| **Total** | XX |
+| plastic | 118 |
+| paper | 142 |
+| metal_glass | 14 |
+| other | 64 |
+| **Total** | **338** (3.3 per image) |
 
-The classes are not balanced: plastic and paper are common, metal and glass are rare in our cafeterias. So we report AP for each class, not only the average.
+The classes are not balanced: plastic and paper are common, metal and glass are rare in our cafeterias. So we report AP for each class, not only the average. `metal_glass` has only 14 boxes (target was 30), so its AP will be noisy; we report it as a limitation.
 
 ## 6. Labeling
 - **Tool:** CVAT, rectangle boxes, 4 labels. Rules are in `LABELING_GUIDE.md` (e.g. used napkins = `other`, paper cup with plastic lid = `paper`, a pile of seed shells = one box).
-- **Who:** each member labeled about 34 images, then another member reviewed them.
-- **Quality check:** every image is checked by a second member, and mistakes are fixed together. SAM-assisted labeling will be compared with manual labeling on 30 separate images (IoU and time).
+- **Who:** we made draft boxes for all 102 images, then each member checks about 34 images and fixes wrong boxes. The file is `labels/instances_default.json`.
+- **Quality check:** every image is checked by a team member, and unclear cases are decided together. SAM-assisted labeling will be compared with manual labeling on 30 separate images (IoU and time).
 - **Time:** our proposal estimate of 6 hours was too low; we now expect about 10 hours for labeling and review. Each member writes down her real time.
 
 ## 7. Mapping TACO to Our Classes
